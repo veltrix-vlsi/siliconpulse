@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiliconPulse — VLSI &amp; Interactive Verilog Lab</title>
+  <meta name="description" content="SiliconPulse: Basic VLSI resource with an interactive browser-based Verilog RTL and testbench simulator." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wafer-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="SiliconPulse home">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="8" y="8" width="20" height="20" rx="4" stroke="currentColor" stroke-width="2" />
+          <path d="M13 18H15.5L17 14L19.5 22L21 18H23" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M13 4V8M18 4V8M23 4V8M13 28V32M18 28V32M23 28V32M4 13H8M4 18H8M4 23H8M28 13H32M28 18H32M28 23H32" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">Silicon<span>Pulse</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#simulator">Verilog Lab</a>
+        <a href="#tracks">VLSI Tracks</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-simple">
+        <div class="pill">VLSI &bull; Verilog RTL &bull; Live Browser Simulation</div>
+        <h1>Write <span class="accent">Verilog RTL</span> and simulate it right here.</h1>
+        <p class="lead">
+          <strong>SiliconPulse</strong> gives you a clean, free VLSI starter site with a built-in
+          side-by-side RTL and testbench sandbox—edit the Verilog code below and inspect the waveform and console output on the same page.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#simulator">Open Verilog Lab</a>
+          <a class="btn btn-ghost" href="#tracks">View VLSI Tracks</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section section-alt">
+      <div class="container">
+        <div class="lab-header">
+          <div>
+            <h2>Interactive Verilog RTL &amp; Testbench</h2>
+            <p>Modify the RTL or testbench code side-by-side and watch the simulation update live.</p>
+          </div>
+          <div class="lab-controls">
+            <label class="select-wrap" for="preset-select">
+              <span>Sample:</span>
+              <select id="preset-select" aria-label="Choose Verilog sample">
+                <option value="full_adder" selected>Full Adder (Combinational)</option>
+                <option value="counter4">4-Bit Up-Counter (Sequential)</option>
+                <option value="mux2">2:1 Multiplexer</option>
+              </select>
+            </label>
+            <label class="auto-toggle">
+              <input type="checkbox" id="auto-run" checked />
+              <span>Auto-Run</span>
+            </label>
+            <button type="button" id="reset-btn" class="btn btn-ghost btn-sm">Reset</button>
+            <button type="button" id="run-btn" class="btn btn-primary btn-sm">Run Simulation</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <div class="editor-pane">
+            <div class="pane-bar">
+              <div class="pane-title">
+                <span class="dot green"></span>
+                <strong>Design RTL</strong>
+                <span class="file-chip" id="rtl-filename">full_adder.v</span>
+              </div>
+              <span class="pane-hint">Editable Verilog</span>
+            </div>
+            <textarea id="rtl-editor" class="code-editor" spellcheck="false" aria-label="Verilog RTL code editor"></textarea>
+          </div>
+
+          <div class="editor-pane">
+            <div class="pane-bar">
+              <div class="pane-title">
+                <span class="dot amber"></span>
+                <strong>Testbench</strong>
+                <span class="file-chip" id="tb-filename">tb_full_adder.v</span>
+              </div>
+              <span class="pane-hint">Parallel Stimulus</span>
+            </div>
+            <textarea id="tb-editor" class="code-editor" spellcheck="false" aria-label="Verilog testbench code editor"></textarea>
+          </div>
+        </div>
+
+        <div id="sim-status" class="sim-status ok" role="status" aria-live="polite">
+          Ready — edit either pane to re-simulate.
+        </div>
+
+        <div class="results-grid">
+          <div class="result-pane">
+            <div class="pane-bar">
+              <div class="pane-title">
+                <strong>Signal Waveform</strong>
+                <span class="file-chip" id="wave-range">0 – 80 ns</span>
+              </div>
+              <span class="pane-hint" id="wave-hover">Hover waveform to inspect values</span>
+            </div>
+            <div id="waveform-container" class="waveform-container"></div>
+          </div>
+
+          <div class="result-pane">
+            <div class="pane-bar">
+              <div class="pane-title">
+                <strong>Simulation Console</strong>
+                <span class="file-chip">$monitor / $display</span>
+              </div>
+              <span class="pane-hint" id="log-count">0 lines</span>
+            </div>
+            <pre id="sim-console" class="sim-console"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Core VLSI Tracks</h2>
+          <p>Foundational areas you can expand on SiliconPulse over time.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="track-card">
+            <span class="tag">Front-End</span>
+            <h3>RTL &amp; Verilog</h3>
+            <p>Combinational blocks, adders, FSMs, counters, and synthesizable coding habits.</p>
+          </article>
+          <article class="track-card">
+            <span class="tag">Verification</span>
+            <h3>Testbenches &amp; Simulation</h3>
+            <p>Self-checking stimulus, waveform debugging, and corner-case coverage.</p>
+          </article>
+          <article class="track-card">
+            <span class="tag">Back-End</span>
+            <h3>Timing &amp; Physical Design</h3>
+            <p>Static Timing Analysis (STA), floorplanning, placement, CTS, and routing.</p>
+          </article>
+          <article class="track-card">
+            <span class="tag">Devices</span>
+            <h3>CMOS Fundamentals</h3>
+            <p>Logic effort, delay estimation, dynamic vs. static power, and transistor scaling.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section section-alt">
+      <div class="container about-box">
+        <div>
+          <h2>About SiliconPulse</h2>
+          <p>
+            A lightweight, zero-backend static site for VLSI notes and live Verilog experimentation.
+            All files run directly in the browser and can be hosted for free on GitHub Pages, Cloudflare Pages, or Netlify.
+          </p>
+        </div>
+        <div class="about-meta">
+          <p><strong>Stack:</strong> HTML5, CSS3, Vanilla JS</p>
+          <p><strong>Simulator:</strong> Client-side Verilog runner</p>
+          <p><strong>Hosting:</strong> Free static deploy ready</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> SiliconPulse. Built for VLSI &amp; RTL learners.</p>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="verilog-sim.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
